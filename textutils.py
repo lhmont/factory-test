@@ -3,12 +3,26 @@ import re
 import unicodedata
 
 
-def slugify(title: str) -> str:
+def slugify(title: str, max_length: int | None = None) -> str:
     """Turn a title into a URL slug: lowercase words joined by dashes.
 
     Accented letters fold to their plain letter ("é" -> "e").
+
+    With ``max_length``, the slug is at most that many characters, cut at
+    a dash so no word is split. If the first word alone is longer than
+    ``max_length``, that word is cut to ``max_length``.
     """
     decomposed = unicodedata.normalize("NFKD", title)
     plain = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
     words = re.findall(r"[a-z0-9]+", plain.lower())
-    return "-".join(words)
+    slug = "-".join(words)
+    if max_length is None or len(slug) <= max_length:
+        return slug
+    if len(words[0]) > max_length:
+        return words[0][:max_length]
+    kept = []
+    for word in words:
+        if len("-".join(kept + [word])) > max_length:
+            break
+        kept.append(word)
+    return "-".join(kept)
