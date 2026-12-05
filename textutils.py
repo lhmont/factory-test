@@ -26,3 +26,17 @@ def slugify(title: str, max_length: int | None = None) -> str:
             break
         kept.append(word)
     return "-".join(kept)
+
+
+def unslugify(slug: str) -> str:
+    """Turn a slug back into a title with each word capitalised.
+
+    Splits on dashes, drops empty pieces, uppercases the first character
+    of each piece and lowercases the rest ("3d" stays "3d"), then joins
+    the pieces with single spaces: "hello-world" -> "Hello World".
+
+    The result can differ from the original title: accents, punctuation
+    and capitals that slugify dropped can't come back, so
+    unslugify(slugify("Café, Déjà Vu!")) is "Cafe Deja Vu".
+    """
+    return " ".join(word.capitalize() for word in slug.split("-") if word)
