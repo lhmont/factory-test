@@ -14,14 +14,14 @@ Specs and tickets for this repo are cards on the Hermes kanban board on the `fac
 
 Create one card with `kanban_create`:
 - title `Spec: <feature>`, body = the spec
-- `assignee`: `orchy`, `triage`: true
+- `assignee`: `orchestrator`, `triage`: true
 
 The spec card is a record, not work: in triage it is never dispatched. Do not make it a parent of the tickets.
 
 ## When a skill says "publish the tickets"
 
 Create one card per ticket with `kanban_create`, blockers first, so later tickets can name earlier card ids:
-- `assignee`: `cody` (`davy` for design work)
+- `assignee`: `coder` (`designer` for design work)
 - `parents`: the card ids of the tickets that block it; none if it can start now
 - the repo facts above
 - body sections: What to build, Seams to test, Acceptance, Blocked by, and a last line `Spec: <spec card id>`
